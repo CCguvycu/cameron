@@ -88,7 +88,7 @@ app.get("/root", (req, res) => {
     entities: lore.entities,
     overrides: lore.overrides,
     state,
-    rootTokenHint: config.rootToken ? "Set via ROOT_TOKEN" : "Unset"
+    rootTokenHint: process.env.ROOT_TOKEN ? "Set via ROOT_TOKEN" : "Unset"
   });
 });
 

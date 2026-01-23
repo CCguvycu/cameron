@@ -86,7 +86,7 @@
     <div class="side-section">
       <h3>Apostles Spawn Control</h3>
       <ul class="toggle-list">
-        <% entities.apostles.forEach(function(apostle) { %>
+        <% state.apostles.forEach(function(apostle) { %>
           <li>
             <label>
               <input type="checkbox" data-apostle-id="<%= apostle.id %>" <%= apostle.active ? 'checked' : '' %> />
@@ -101,7 +101,7 @@
       <button
         class="advance-btn"
         data-root-action="canon"
-        data-canon-sealed="<%= overrides.canonSeal ? 'true' : 'false' %>"
+        data-canon-sealed="<%= overrides.canonSeal && overrides.canonSeal.sealed ? 'true' : 'false' %>"
       >
         Toggle Canon Seal
       </button>
