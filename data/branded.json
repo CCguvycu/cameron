@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "rootLaw": "All threads are audited. All mercy is recorded as debt.",
+    "lastAudit": "0001-01-01T00:00:00Z"
+  },
+  "characters": [
+    {
+      "id": "branded-pilgrim",
+      "name": "The Tethered Pilgrim",
+      "trauma": ["Eclipse Aftermath", "Fate Rejection", "Broken Covenant"],
+      "contracts": ["Brand of Sacrifice", "Oath of Silence"],
+      "willpower": 71,
+      "corruption": 36,
+      "marked": true,
+      "huntedBy": ["void-watchers", "apostle-of-ash"],
+      "destinyLock": "The Harvest of Ash",
+      "mentalFracture": 63,
+      "sacrifices": 4,
+      "status": "wandering"
+    },
+    {
+      "id": "ashen-herald",
+      "name": "The Ashen Herald",
+      "trauma": ["The Bell That Would Not Ring"],
+      "contracts": ["Witness Covenant"],
+      "willpower": 52,
+      "corruption": 58,
+      "marked": true,
+      "huntedBy": ["root-audit"],
+      "destinyLock": "The Unnamed Absolution",
+      "mentalFracture": 74,
+      "sacrifices": 7,
+      "status": "fracturing"
+    },
+    {
+      "id": "veilbreaker",
+      "name": "Veilbreaker",
+      "trauma": ["Void Assimilation"],
+      "contracts": ["Apostate Pact"],
+      "willpower": 33,
+      "corruption": 82,
+      "marked": true,
+      "huntedBy": ["the root law", "apostle-of-glass"],
+      "destinyLock": "Final Dissolution",
+      "mentalFracture": 89,
+      "sacrifices": 12,
+      "status": "dissolving"
+    }
+  ]
+}

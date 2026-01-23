@@ -1,0 +1,126 @@
+<%- include('partials/header', { title: 'The Cursed Brand', bodyClass: 'route-brand', currentRoute: 'brand', scripts: [] }) %>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="chapter-meta">
+      <div class="chapter-id">
+        Chapter ID: <span class="echo"><%= chapter ? chapter.id : 'UNBOUND' %></span>
+      </div>
+      <div class="chapter-arc">
+        Arc Name: <span class="glitch" data-text="<%= chapter ? chapter.arc : 'Sealed Arc' %>"><%= chapter ? chapter.arc : 'Sealed Arc' %></span>
+      </div>
+      <div class="chapter-title"><%= chapter ? chapter.title : 'The path is sealed.' %></div>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric">
+        <span>Fate Pressure Level</span>
+        <strong><%= chapter ? chapter.fatePressure : state.fatePressure %></strong>
+      </div>
+      <div class="metric">
+        <span>Causality Index</span>
+        <strong><%= chapter ? chapter.causalityIndex : state.causalityIndex %></strong>
+      </div>
+      <div class="metric">
+        <span>Brand Corruption %</span>
+        <strong><%= chapter ? chapter.brandCorruption : 0 %></strong>
+      </div>
+    </div>
+    <p class="whisper"><%= rootLaw %></p>
+  </div>
+  <div class="hero-right">
+    <div class="chapter-picker">
+      <label for="chapter-select">Cursed Chapters</label>
+      <select id="chapter-select" data-chapter-select>
+        <% chapters.forEach(function(chapterItem) { %>
+          <option value="<%= chapterItem.id %>" <%= chapter && chapterItem.id === chapter.id ? 'selected' : '' %>>
+            <%= chapterItem.id %> - <%= chapterItem.title %>
+          </option>
+        <% }); %>
+      </select>
+      <div class="picker-note">The Root Law chooses what you see.</div>
+    </div>
+  </div>
+</section>
+
+<section class="content-grid">
+  <div class="main-panel">
+    <div class="panel-header">
+      <h2>Vertical Descent</h2>
+      <span class="echo">The scroll does not end. You do.</span>
+    </div>
+    <div class="manga-scroll">
+      <% if (chapter && chapter.panels) { %>
+        <% chapter.panels.forEach(function(panel, index) { %>
+          <article class="panel">
+            <div class="panel-index">Panel <%= index + 1 %></div>
+            <div class="panel-text"><%= panel.caption %></div>
+            <% if (panel.whisper) { %>
+              <div class="whisper panel-whisper"><%= panel.whisper %></div>
+            <% } %>
+            <% if (panel.sigil) { %>
+              <div class="panel-sigil" data-sigil="<%= panel.sigil %>"></div>
+            <% } %>
+          </article>
+        <% }); %>
+      <% } else { %>
+        <article class="panel">
+          <div class="panel-text">No chapter is granted. The brand holds you in place.</div>
+        </article>
+      <% } %>
+    </div>
+    <button class="advance-btn" data-advance>Advance the Inevitable</button>
+    <div class="fate-log" data-fate-log>
+      The ledger waits. The system listens for your next surrender.
+    </div>
+  </div>
+
+  <aside class="side-panel">
+    <div class="side-section">
+      <h3>Active Entities</h3>
+      <ul>
+        <% (chapter ? chapter.activeEntities : []).forEach(function(entity) { %>
+          <li><span class="sigil"></span> <%= entity %></li>
+        <% }); %>
+        <% if (!chapter || !chapter.activeEntities || !chapter.activeEntities.length) { %>
+          <li class="whisper">No entities surface. They are still near.</li>
+        <% } %>
+      </ul>
+    </div>
+    <div class="side-section">
+      <h3>Destiny Locks</h3>
+      <ul>
+        <% (chapter ? chapter.destinyLocks : state.destinyLocks).forEach(function(lock) { %>
+          <li class="lock"><%= lock.name || lock %></li>
+        <% }); %>
+      </ul>
+    </div>
+    <div class="side-section">
+      <h3>Mental Fracture Meter</h3>
+      <% const mentalIntegrity = chapter ? Math.max(0, 100 - chapter.mentalFracture) : 0; %>
+      <div class="meter" data-value="<%= mentalIntegrity %>">
+        <span></span>
+        <div class="meter-label">
+          <strong><%= mentalIntegrity %>%</strong> Integrity Remaining
+        </div>
+      </div>
+    </div>
+    <div class="side-section">
+      <h3>Sacrifice Counter</h3>
+      <div class="counter"><%= chapter ? chapter.sacrificeCounter : 0 %></div>
+    </div>
+    <div class="side-section">
+      <h3>Power Ledger</h3>
+      <div class="power-line">Will vs Fate: <strong><%= powerState.will %></strong></div>
+      <div class="power-line">Cost: <strong><%= powerState.cost %></strong></div>
+      <div class="power-line">Identity Drain: <strong><%= powerState.identityDrain %></strong></div>
+      <div class="whisper"><%= powerState.verdict %></div>
+    </div>
+  </aside>
+</section>
+
+<section class="law-scroll">
+  <h2 class="glitch" data-text="Laws of Sacrifice">Laws of Sacrifice</h2>
+  <pre class="lore-text"><%= laws %></pre>
+</section>
+
+<%- include('partials/footer', { scripts: [] }) %>

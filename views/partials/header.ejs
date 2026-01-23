@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= title %> - Root Law Archives</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="cursed-body <%= bodyClass %>">
+    <div class="void-overlay"></div>
+    <div class="shadow-veil"></div>
+    <header class="site-header">
+      <div class="brand">
+        <span class="sigil"></span>
+        <div>
+          <div class="brand-title">Root Law Archives</div>
+          <div class="brand-subtitle">The system watches and the ledger remembers.</div>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a href="/brand" class="<%= currentRoute === 'brand' ? 'active' : '' %>">/brand</a>
+        <a href="/abyss" class="<%= currentRoute === 'abyss' ? 'active' : '' %>">/abyss</a>
+        <a href="/causality" class="<%= currentRoute === 'causality' ? 'active' : '' %>">/causality</a>
+        <a href="/root" class="<%= currentRoute === 'root' ? 'active' : '' %>">/root</a>
+      </nav>
+    </header>
+    <main class="site-main">

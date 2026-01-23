@@ -1,0 +1,113 @@
+<%- include('partials/header', { title: 'Root Panel', bodyClass: 'route-root', currentRoute: 'root', scripts: ['/js/root-panel.js'] }) %>
+
+<section class="hero">
+  <div class="hero-left">
+    <h1 class="glitch" data-text="Root Panel">Root Panel</h1>
+    <p class="whisper">
+      God-hand control. The author is permitted to bend fate, lock deaths, and collapse timelines.
+    </p>
+  </div>
+  <div class="hero-right">
+    <div class="metric">
+      <span>Root Token</span>
+      <strong><%= rootTokenHint %></strong>
+    </div>
+    <div class="metric">
+      <span>Active Apostles</span>
+      <strong><%= state.apostles.filter(apostle => apostle.active).length %></strong>
+    </div>
+  </div>
+</section>
+
+<section class="content-grid root-grid">
+  <div class="main-panel">
+    <div class="panel-header">
+      <h2>Fate Editor</h2>
+      <span class="echo">Write the line. Watch it consume itself.</span>
+    </div>
+    <div class="root-status" data-root-status>Awaiting root authorization.</div>
+    <form class="root-form" data-root-form="fate">
+      <label for="target-id">Target ID</label>
+      <input id="target-id" name="targetId" placeholder="brand-001 / chain-ashen" />
+      <label for="mutation">Mutation</label>
+      <textarea id="mutation" name="mutation" rows="3" placeholder="Rewrite the thread with a price."></textarea>
+      <button type="submit" class="advance-btn">Commit Fate Edit</button>
+    </form>
+
+    <div class="panel-header">
+      <h2>Prophecy Generator</h2>
+      <span class="echo">Even the Root Law needs new words to haunt you.</span>
+    </div>
+    <div class="root-row">
+      <button class="advance-btn" data-root-action="prophecy">Generate Prophecy</button>
+      <div class="prophecy-output" data-prophecy-output>Awaiting invocation.</div>
+    </div>
+
+    <div class="panel-header">
+      <h2>Timeline Collapse / Merge</h2>
+      <span class="echo">Erase mercy. Merge only the cruelest branches.</span>
+    </div>
+    <form class="root-form" data-root-form="timeline">
+      <label for="timeline-era">Era</label>
+      <select id="timeline-era" name="era">
+        <% (causality.timeline || []).forEach(function(item) { %>
+          <option value="<%= item.era %>"><%= item.era %></option>
+        <% }); %>
+      </select>
+      <label for="timeline-action">Action</label>
+      <select id="timeline-action" name="action">
+        <option value="collapse">Collapse</option>
+        <option value="merge">Merge</option>
+        <option value="seal">Seal</option>
+      </select>
+      <button type="submit" class="advance-btn">Execute</button>
+    </form>
+  </div>
+
+  <aside class="side-panel">
+    <div class="side-section">
+      <h3>Root Token</h3>
+      <input type="password" placeholder="Enter root token" data-root-token />
+      <div class="whisper">Token is stored locally, never echoed.</div>
+    </div>
+    <div class="side-section">
+      <h3>Death Lock Toggles</h3>
+      <ul class="toggle-list">
+        <% state.lockedDeaths.forEach(function(lock) { %>
+          <li>
+            <label>
+              <input type="checkbox" data-lock-id="<%= lock.id %>" <%= lock.locked ? 'checked' : '' %> />
+              <span><%= lock.subject %> - <%= lock.reason %></span>
+            </label>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+    <div class="side-section">
+      <h3>Apostles Spawn Control</h3>
+      <ul class="toggle-list">
+        <% state.apostles.forEach(function(apostle) { %>
+          <li>
+            <label>
+              <input type="checkbox" data-apostle-id="<%= apostle.id %>" <%= apostle.active ? 'checked' : '' %> />
+              <span><%= apostle.name %> - <%= apostle.rank %></span>
+            </label>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+    <div class="side-section">
+      <h3>Canon Seal</h3>
+      <button
+        class="advance-btn"
+        data-root-action="canon"
+        data-canon-sealed="<%= overrides.canonSeal && overrides.canonSeal.sealed ? 'true' : 'false' %>"
+      >
+        Toggle Canon Seal
+      </button>
+      <div class="whisper">Once sealed, nothing escapes the record.</div>
+    </div>
+  </aside>
+</section>
+
+<%- include('partials/footer', { scripts: ['/js/root-panel.js'] }) %>

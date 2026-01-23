@@ -1,0 +1,76 @@
+root_law: >
+  The Root Law records every vow. No escape exists outside the ledger.
+
+timeline:
+  - era: "Age of Severance"
+    event: "The brand first appeared and the sky forgot mercy."
+    note: "The Root Law began its audit."
+  - era: "Ashen Pilgrimage"
+    event: "Branded souls scattered and the apostles were named."
+    note: "Power demanded memory as payment."
+  - era: "The Black Accord"
+    event: "Contracts sealed the last human strongholds."
+    note: "Only silence remained unpunished."
+  - era: "Present Descent"
+    event: "The causality engine reveals locked deaths."
+    note: "Every step feeds the void."
+
+prophecy_chains:
+  - id: "chain-ashen"
+    title: "The Harvest of Ash"
+    trigger: "Brand ignites during solitude"
+    inevitable: true
+    stages:
+      - omen: "A bell rings without sound."
+        cost: "A memory fades."
+      - omen: "Ash falls upward."
+        cost: "A name is erased."
+      - omen: "The harvest arrives."
+        cost: "A companion is lost."
+  - id: "chain-veil"
+    title: "Veilbreaker Schism"
+    trigger: "The apostate touches the Root"
+    inevitable: false
+    stages:
+      - omen: "The void returns a shard."
+        cost: "Trust collapses."
+      - omen: "A silent choir appears."
+        cost: "Will fractures."
+
+locked_deaths:
+  - id: "death-pilgrim"
+    subject: "The Tethered Pilgrim"
+    reason: "Bound by the first brand."
+    locked: true
+  - id: "death-ashen-herald"
+    subject: "The Ashen Herald"
+    reason: "Witness covenant sealed."
+    locked: true
+  - id: "death-veilbreaker"
+    subject: "Veilbreaker"
+    reason: "Apostate pact demands its debt."
+    locked: false
+
+mutable_threads:
+  - id: "thread-1"
+    thread: "Apostle of Glass remains dormant"
+    risk: "Low"
+  - id: "thread-2"
+    thread: "The last refuge survives the audit"
+    risk: "Severe"
+
+false_choices:
+  - id: "choice-1"
+    choice: "Reject the brand"
+    truth: "The brand rejects you instead"
+  - id: "choice-2"
+    choice: "Spare the apostle"
+    truth: "The ledger counts it as surrender"
+
+destiny_locks:
+  - id: "lock-ash-harvest"
+    name: "Harvest of Ash"
+  - id: "lock-hollow-script"
+    name: "Hollow Script Closure"
+  - id: "lock-red-dawn"
+    name: "Red Dawn Correction"

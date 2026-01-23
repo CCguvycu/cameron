@@ -1,0 +1,17 @@
+{
+  "name": "cursed-system-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dark-fantasy manga platform where the interface itself is a cursed system.",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "NODE_ENV=development node src/server.js",
+    "start": "NODE_ENV=production node src/server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "js-yaml": "^4.1.0"
+  }
+}

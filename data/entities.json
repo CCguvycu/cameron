@@ -1,0 +1,62 @@
+{
+  "apostles": [
+    {
+      "id": "apostle-of-ash",
+      "name": "Apostle of Ash",
+      "rank": "Harvester",
+      "appetite": "Memories that still burn",
+      "covenant": "Consumes the last vow",
+      "sigil": "ashen-spire",
+      "threat": "Severs alliances",
+      "active": true
+    },
+    {
+      "id": "apostle-of-glass",
+      "name": "Apostle of Glass",
+      "rank": "Watcher",
+      "appetite": "Reflections of regret",
+      "covenant": "Shatters identity into shards",
+      "sigil": "cracked-mirror",
+      "threat": "Induces false peace",
+      "active": false
+    },
+    {
+      "id": "apostle-of-hollow",
+      "name": "Apostle of Hollow",
+      "rank": "Executioner",
+      "appetite": "Names spoken aloud",
+      "covenant": "Erases the speaker",
+      "sigil": "hollow-mouth",
+      "threat": "Erases allies from the record",
+      "active": true
+    }
+  ],
+  "watchers": [
+    {
+      "id": "void-watchers",
+      "name": "Void Watchers",
+      "title": "Audit Choir",
+      "purpose": "Observe the branded and log deviations."
+    },
+    {
+      "id": "root-audit",
+      "name": "Root Audit",
+      "title": "Silent Clerk",
+      "purpose": "Seals unauthorized fate edits."
+    }
+  ],
+  "voidBeings": [
+    {
+      "id": "hollow-veil",
+      "name": "Hollow Veil",
+      "hunger": "Unlived futures",
+      "signal": "Echo static"
+    },
+    {
+      "id": "starved-core",
+      "name": "Starved Core",
+      "hunger": "Singular hope",
+      "signal": "Bone chorus"
+    }
+  ]
+}
