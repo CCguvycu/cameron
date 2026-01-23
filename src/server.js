@@ -88,7 +88,9 @@ app.get("/root", (req, res) => {
     entities: lore.entities,
     overrides: lore.overrides,
     state,
-    rootTokenHint: config.rootToken ? "Set via ROOT_TOKEN" : "Unset"
+    rootTokenHint: config.rootTokenConfigured
+      ? "Set via ROOT_TOKEN"
+      : "Unset (default token in use)"
   });
 });
 
