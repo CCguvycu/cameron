@@ -96,10 +96,11 @@
     </div>
     <div class="side-section">
       <h3>Mental Fracture Meter</h3>
-      <div class="meter" data-value="<%= chapter ? chapter.mentalFracture : 0 %>">
+      <% const mentalIntegrity = chapter ? Math.max(0, 100 - chapter.mentalFracture) : 0; %>
+      <div class="meter" data-value="<%= mentalIntegrity %>">
         <span></span>
         <div class="meter-label">
-          <strong><%= chapter ? chapter.mentalFracture : 0 %>%</strong> Integrity Remaining
+          <strong><%= mentalIntegrity %>%</strong> Integrity Remaining
         </div>
       </div>
     </div>
