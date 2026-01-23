@@ -101,7 +101,7 @@
       <button
         class="advance-btn"
         data-root-action="canon"
-        data-canon-sealed="<%= overrides.canonSeal ? 'true' : 'false' %>"
+        data-canon-sealed="<%= overrides.canonSeal && overrides.canonSeal.sealed ? 'true' : 'false' %>"
       >
         Toggle Canon Seal
       </button>
