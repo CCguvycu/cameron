@@ -39,7 +39,11 @@ app.get("/", (req, res) => res.redirect("/brand"));
 
 app.get("/brand", (req, res) => {
   const lore = dataStore.loadLore();
-  const chapter = dataStore.getChapterById(req.query.chapter);
+  const chapters = lore.chapters.chapters || [];
+  const chapterId = req.query.chapter;
+  const chapter = chapterId
+    ? chapters.find((chapterEntry) => chapterEntry.id === chapterId) || null
+    : chapters[0] || null;
   const state = computeCausalityState(lore);
   const anchor = lore.branded.characters[0] || {};
   const powerState = resolvePowerActivation({
@@ -50,7 +54,7 @@ app.get("/brand", (req, res) => {
 
   res.render("brand", {
     chapter,
-    chapters: lore.chapters.chapters || [],
+    chapters,
     state,
     powerState,
     rootLaw: lore.causality.root_law || "",
