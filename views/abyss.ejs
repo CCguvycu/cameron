@@ -1,0 +1,78 @@
+<%- include('partials/header', { title: 'Abyssal Lore', bodyClass: 'route-abyss', currentRoute: 'abyss', scripts: [] }) %>
+
+<section class="hero">
+  <div class="hero-left">
+    <h1 class="glitch" data-text="The Abyss">The Abyss</h1>
+    <p class="whisper">
+      Sealed records. Apostles. Contracts that outlive their owners. Everything here stains you.
+    </p>
+  </div>
+  <div class="hero-right">
+    <div class="metric">
+      <span>Marked</span>
+      <strong><%= state.marked.length %></strong>
+    </div>
+    <div class="metric">
+      <span>Hunted</span>
+      <strong><%= state.hunted.length %></strong>
+    </div>
+  </div>
+</section>
+
+<section class="content-grid lore-grid">
+  <div class="main-panel">
+    <div class="panel-header">
+      <h2>Branded Souls</h2>
+      <span class="echo">Their identities are collateral.</span>
+    </div>
+    <div class="card-grid">
+      <% branded.characters.forEach(function(character) { %>
+        <article class="lore-card">
+          <h3><%= character.name %></h3>
+          <div class="card-meta">Contracts: <%= character.contracts.join(', ') %></div>
+          <div class="card-meta">Trauma: <%= character.trauma.join(', ') %></div>
+          <div class="card-meta">Corruption: <%= character.corruption %>%</div>
+          <div class="card-meta">Willpower: <%= character.willpower %></div>
+          <div class="card-meta">Destiny Lock: <%= character.destinyLock %></div>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+
+  <aside class="side-panel">
+    <div class="side-section">
+      <h3>Apostles</h3>
+      <ul>
+        <% entities.apostles.forEach(function(entity) { %>
+          <li>
+            <strong><%= entity.name %></strong>
+            <span class="whisper">- <%= entity.covenant %></span>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+    <div class="side-section">
+      <h3>Watchers</h3>
+      <ul>
+        <% entities.watchers.forEach(function(entity) { %>
+          <li><%= entity.name %> <span class="whisper">- <%= entity.title %></span></li>
+        <% }); %>
+      </ul>
+    </div>
+    <div class="side-section">
+      <h3>Void Beings</h3>
+      <ul>
+        <% entities.voidBeings.forEach(function(entity) { %>
+          <li><%= entity.name %> <span class="whisper">- <%= entity.hunger %></span></li>
+        <% }); %>
+      </ul>
+    </div>
+  </aside>
+</section>
+
+<section class="law-scroll">
+  <h2 class="glitch" data-text="Symbols & Seals">Symbols & Seals</h2>
+  <pre class="lore-text"><%= symbols %></pre>
+</section>
+
+<%- include('partials/footer', { scripts: [] }) %>

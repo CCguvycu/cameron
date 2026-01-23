@@ -1,0 +1,97 @@
+{
+  "chapters": [
+    {
+      "id": "brand-001",
+      "arc": "Arc of the Mark",
+      "title": "The Tethered Pilgrim",
+      "fatePressure": 81,
+      "causalityIndex": 0.92,
+      "brandCorruption": 34,
+      "panels": [
+        {
+          "id": "p1",
+          "caption": "The pilgrim wakes beneath a sky that never forgives.",
+          "whisper": "Every breath is logged.",
+          "sigil": "brand"
+        },
+        {
+          "id": "p2",
+          "caption": "The brand burns with a calm precision. Somewhere, the watchers write.",
+          "whisper": "The ledger knows your name."
+        },
+        {
+          "id": "p3",
+          "caption": "A red horizon opens. It is not dawn. It is an audit.",
+          "whisper": "The cost arrives early."
+        },
+        {
+          "id": "p4",
+          "caption": "The pilgrim walks anyway, dragging the chain of a future already judged.",
+          "whisper": "You are never outside the Root Law."
+        }
+      ],
+      "activeEntities": ["Void Watchers", "Apostle of Ash"],
+      "destinyLocks": ["Harvest of Ash", "Red Dawn Correction"],
+      "mentalFracture": 63,
+      "sacrificeCounter": 4
+    },
+    {
+      "id": "brand-002",
+      "arc": "Arc of Hollow Vows",
+      "title": "Silence in the Ledger",
+      "fatePressure": 86,
+      "causalityIndex": 0.94,
+      "brandCorruption": 41,
+      "panels": [
+        {
+          "id": "p1",
+          "caption": "The campfire refuses to cast warmth. The silence counts as confession.",
+          "whisper": "What you withhold becomes the payment."
+        },
+        {
+          "id": "p2",
+          "caption": "A vow is offered, but the Root Law eats the witness first.",
+          "whisper": "The witness is gone."
+        },
+        {
+          "id": "p3",
+          "caption": "Apostle of Hollow waits where the name should have been.",
+          "whisper": "Speak, and be erased."
+        }
+      ],
+      "activeEntities": ["Apostle of Hollow", "Root Audit"],
+      "destinyLocks": ["Hollow Script Closure"],
+      "mentalFracture": 71,
+      "sacrificeCounter": 6
+    },
+    {
+      "id": "brand-003",
+      "arc": "Arc of Veilbreakers",
+      "title": "The Glass Hunger",
+      "fatePressure": 89,
+      "causalityIndex": 0.97,
+      "brandCorruption": 53,
+      "panels": [
+        {
+          "id": "p1",
+          "caption": "Reflections stare back with borrowed eyes.",
+          "whisper": "Every mirror is a verdict."
+        },
+        {
+          "id": "p2",
+          "caption": "Veilbreaker splits the glass, seeking the unrecorded future.",
+          "whisper": "The Root Law follows the shards."
+        },
+        {
+          "id": "p3",
+          "caption": "The apostle does not emerge. The reflection does.",
+          "whisper": "There is no clean escape."
+        }
+      ],
+      "activeEntities": ["Apostle of Glass", "Hollow Veil"],
+      "destinyLocks": ["Red Dawn Correction", "Harvest of Ash"],
+      "mentalFracture": 82,
+      "sacrificeCounter": 9
+    }
+  ]
+}

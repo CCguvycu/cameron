@@ -1,0 +1,17 @@
+    </main>
+    <footer class="site-footer">
+      <div class="footer-line">
+        <span class="whisper">No hope without cost. No power without sacrifice.</span>
+      </div>
+      <div class="footer-line">
+        <span class="echo">Causality is absolute. The reader is witnessed.</span>
+      </div>
+    </footer>
+    <script src="/js/cursed-ui.js"></script>
+    <% if (scripts && scripts.length) { %>
+      <% scripts.forEach(function(script) { %>
+        <script src="<%= script %>"></script>
+      <% }); %>
+    <% } %>
+  </body>
+</html>

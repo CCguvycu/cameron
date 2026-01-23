@@ -1,0 +1,110 @@
+<%- include('partials/header', { title: 'Causality Engine', bodyClass: 'route-causality', currentRoute: 'causality', scripts: [] }) %>
+
+<section class="hero">
+  <div class="hero-left">
+    <h1 class="glitch" data-text="Causality Engine">Causality Engine</h1>
+    <p class="whisper">Every choice is audited. Some choices only feel like choices.</p>
+  </div>
+  <div class="hero-right">
+    <div class="metric">
+      <span>Fate Pressure</span>
+      <strong><%= state.fatePressure %></strong>
+    </div>
+    <div class="metric">
+      <span>Causality Index</span>
+      <strong><%= state.causalityIndex %></strong>
+    </div>
+  </div>
+</section>
+
+<section class="content-grid">
+  <div class="main-panel">
+    <div class="panel-header">
+      <h2>Timeline</h2>
+      <span class="echo">Destiny chains are anchored here.</span>
+    </div>
+    <div class="timeline">
+      <% (causality.timeline || []).forEach(function(item) { %>
+        <div class="timeline-item">
+          <div class="timeline-era"><%= item.era %></div>
+          <div class="timeline-event"><%= item.event %></div>
+          <div class="whisper"><%= item.note %></div>
+        </div>
+      <% }); %>
+    </div>
+
+    <div class="panel-header">
+      <h2>Prophecy Chains</h2>
+      <span class="echo">Unavoidable events disguised as narrative.</span>
+    </div>
+    <div class="chains">
+      <% (causality.prophecy_chains || []).forEach(function(chain) { %>
+        <article class="lore-card">
+          <h3><%= chain.title %></h3>
+          <div class="card-meta">Trigger: <%= chain.trigger %></div>
+          <div class="card-meta">Inevitable: <%= chain.inevitable ? 'Yes' : 'No' %></div>
+          <ul>
+            <% chain.stages.forEach(function(stage) { %>
+              <li><%= stage.omen %> <span class="whisper">- <%= stage.cost %></span></li>
+            <% }); %>
+          </ul>
+        </article>
+      <% }); %>
+    </div>
+  </div>
+
+  <aside class="side-panel">
+    <div class="side-section">
+      <h3>Marked</h3>
+      <ul>
+        <% state.marked.forEach(function(marked) { %>
+          <li><%= marked.name %></li>
+        <% }); %>
+      </ul>
+    </div>
+    <div class="side-section">
+      <h3>Hunted</h3>
+      <ul>
+        <% state.hunted.forEach(function(hunted) { %>
+          <li><%= hunted.name %></li>
+        <% }); %>
+      </ul>
+    </div>
+    <div class="side-section">
+      <h3>Locked Deaths</h3>
+      <ul>
+        <% state.lockedDeaths.forEach(function(lock) { %>
+          <li class="<%= lock.locked ? 'lock' : 'whisper' %>">
+            <%= lock.subject %> - <%= lock.reason %>
+          </li>
+        <% }); %>
+      </ul>
+    </div>
+    <div class="side-section">
+      <h3>Mutable Futures</h3>
+      <ul>
+        <% state.mutableThreads.forEach(function(thread) { %>
+          <li><%= thread.thread %> <span class="whisper">- <%= thread.risk %></span></li>
+        <% }); %>
+      </ul>
+    </div>
+    <div class="side-section">
+      <h3>False Choices</h3>
+      <ul>
+        <% state.falseChoices.forEach(function(choice) { %>
+          <li><%= choice.choice %> <span class="whisper">- <%= choice.truth %></span></li>
+        <% }); %>
+      </ul>
+    </div>
+    <div class="side-section">
+      <h3>Canon Seal</h3>
+      <div class="whisper">
+        <%= overrides.canonSeal ? 'Sealed at ' + overrides.canonSeal.timestamp : 'Unsealed. The record leaks.' %>
+      </div>
+    </div>
+  </aside>
+</section>
+
+<button class="advance-btn wide" data-advance>Advance the Inevitable</button>
+
+<%- include('partials/footer', { scripts: [] }) %>
