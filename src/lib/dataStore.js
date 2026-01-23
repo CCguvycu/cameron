@@ -106,7 +106,7 @@ const getChapterById = (chapterId) => {
   if (!chapters.length) {
     return null;
   }
-  return chapters.find((chapter) => chapter.id === chapterId) || chapters[0];
+  return chapters.find((chapter) => chapter.id === chapterId) || null;
 };
 
 const setDeathLock = (lockId, locked) => {

@@ -99,7 +99,7 @@
     <div class="side-section">
       <h3>Canon Seal</h3>
       <div class="whisper">
-        <%= overrides.canonSeal ? 'Sealed at ' + overrides.canonSeal.timestamp : 'Unsealed. The record leaks.' %>
+        <%= overrides.canonSeal && overrides.canonSeal.sealed ? 'Sealed at ' + overrides.canonSeal.timestamp : 'Unsealed. The record leaks.' %>
       </div>
     </div>
   </aside>
